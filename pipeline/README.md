@@ -31,13 +31,27 @@ Useful options:
 | `--vertical`, `--hf-token` | off | 9:16 reframing; the token (or `HF_TOKEN`) enables speaker tracking via pyannote, whose model terms must be accepted on Hugging Face |
 | `--post-type` | `draft` | `schedule` publishes at the post time |
 | `--start`, `--every-hours` | in 1 hour, 24 | when the first post goes out and the gap between posts |
-| `--settings` | `{}` | per-provider settings Postiz needs to schedule, e.g. `'{"youtube": {"title": "My clip", "type": "public"}}'` |
+| `--settings` | `{}` | per-provider settings, keyed by provider, e.g. `'{"x": {"who_can_reply_post": "everyone"}, "youtube": {"title": "My clip", "type": "public"}}'` |
+
+Some providers need settings even for drafts: Postiz rejects an X post without `who_can_reply_post`, for example. The error message names the missing field.
 
 ## Requirements
 
 `run.sh` runs the script with the ClipsAI virtual environment's Python (`/home/user/clipsai/.venv`, or set `CLIPSAI_VENV`). It also needs `yt-dlp` and `ffmpeg` on the PATH, and Postiz running (backend at `http://localhost:3000`, or set `POSTIZ_URL`).
 
-Version notes for the ClipsAI environment (its dependencies are pinned loosely and newer releases break it): torch 2.2.2 / torchaudio 2.2.2 / torchvision 0.17.2 (facenet-pytorch requires torch 2.2), transformers 4.44.2, sentence-transformers 3.0.1, whisperx 3.1.1, mediapipe 0.10.14, numpy < 2. WhisperX 3.1.1's voice-activity model URL no longer works; the identical file (SHA-256 `0b5b3216…e209ea`) is in the WhisperX repo at `whisperx/assets/pytorch_model.bin` and goes in `~/.cache/torch/whisperx-vad-segmentation.bin`.
+Version notes for the ClipsAI environment (Python 3.12; ClipsAI pins its dependencies loosely and newer releases break it):
+
+```bash
+uv pip install -e /path/to/clipsai \
+  "torch==2.2.2" "torchaudio==2.2.2" "torchvision==0.17.2" \
+  "transformers==4.44.2" "sentence-transformers==3.0.1" \
+  "whisperx==3.3.1" "mediapipe==0.10.14" "numpy<2"
+```
+
+- facenet-pytorch only works with torch 2.2, so everything else is held to versions that work with it.
+- whisperx 3.3.1 brings faster-whisper 1.1.0. Older whisperx releases either crash with newer faster-whisper or need faster-whisper builds that don't install on Python 3.12.
+- mediapipe 1.x removed the `solutions` API ClipsAI uses.
+- NLTK's `punkt` and `punkt_tab` data must be in `~/nltk_data/tokenizers` (`python -m nltk.downloader punkt punkt_tab`). ClipsAI also tries to download them on every run; if that is blocked it prints an "Error loading punkt" line and carries on.
 
 ## YouTube from a cloud server
 

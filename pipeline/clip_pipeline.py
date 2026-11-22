@@ -107,7 +107,12 @@ def find_clips(video: Path, workdir: Path, args) -> tuple[list[dict], str]:
     log(f"ClipsAI found {len(clips)} clip(s)")
 
     found = []
-    for c in clips[: args.max_clips]:
+    for c in clips:
+        if len(found) == args.max_clips:
+            break
+        # ClipsAI can return overlapping segments; keep the first of any overlap
+        if any(c.start_time < f["end"] and c.end_time > f["start"] for f in found):
+            continue
         found.append({
             "start": round(c.start_time, 2),
             "end": round(c.end_time, 2),
