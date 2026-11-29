@@ -1,0 +1,53 @@
+{
+  "watermark": "@becoming.ryan_",
+  "hook": {
+    "lines": ["If you want", "to smell like a", "fairytale princess"],
+    "image": "assets/gen/hook_apple.png"
+  },
+  "picks": [
+    {
+      "name": "Nina",
+      "brand": "Nina Ricci",
+      "mood": "assets/gen/mood_nina.jpg",
+      "bottle": "assets/bottles/nina.png",
+      "notes": ["Lemon", "Lime", "Green Apple", "Praline", "Peony", "Datura", "Apple Tree", "Musk", "Cedar"]
+    },
+    {
+      "name": "Miss Dior Blooming Bouquet",
+      "brand": "Dior",
+      "mood": "assets/gen/mood_missdior.jpg",
+      "bottle": "assets/bottles/missdior.png",
+      "notes": ["Bergamot", "Sweet Pea", "Peony", "Damask Rose", "White Musk"]
+    },
+    {
+      "name": "Chance Eau Tendre",
+      "brand": "Chanel",
+      "mood": "assets/gen/mood_chance.jpg",
+      "bottle": "assets/bottles/chance.png",
+      "notes": ["Quince", "Grapefruit", "Hyacinth", "Jasmine", "Iris", "Musk", "Cedar", "Amber"]
+    },
+    {
+      "name": "Daisy Eau So Fresh",
+      "brand": "Marc Jacobs",
+      "mood": "assets/gen/mood_daisy.jpg",
+      "bottle": "assets/bottles/daisy.png",
+      "notes": ["Raspberry", "Grapefruit", "Pear", "Violet", "Wild Rose", "Apple Blossom", "Plum", "Musk", "Cedar"]
+    },
+    {
+      "name": "Trésor Midnight Rose",
+      "brand": "Lancôme",
+      "mood": "assets/gen/mood_tresor.jpg",
+      "bottle": "assets/bottles/tresor.png",
+      "notes": ["Raspberry", "Rose", "Blackcurrant", "Pink Pepper", "Peony", "Jasmine", "Vanilla", "Musk", "Cedar"]
+    }
+  ],
+  "cta": {
+    "lines": ["Comment PRINCESS", "for part 2"],
+    "image": "assets/gen/cta_slipper.png"
+  },
+  "icon_alias": {
+    "Damask Rose": "Rose",
+    "Wild Rose": "Rose",
+    "White Musk": "Musk"
+  }
+}
