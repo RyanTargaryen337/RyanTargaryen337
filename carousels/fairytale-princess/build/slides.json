@@ -43,7 +43,7 @@
   ],
   "cta": {
     "lines": ["Comment PRINCESS", "for part 2"],
-    "image": "assets/gen/cta_rose_bw.png"
+    "image": "assets/gen/cta_slipper.png"
   },
   "icon_alias": {
     "Damask Rose": "Rose",
