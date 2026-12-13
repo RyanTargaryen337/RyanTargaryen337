@@ -70,7 +70,7 @@ def download(source: str, workdir: Path, cookies: str | None, max_height: int) -
 
     # ClipsAI cuts and Postiz/social networks all want H.264/AAC mp4.
     if not _is_h264_mp4(path):
-        mp4 = workdir / "source.mp4"
+        mp4 = workdir / ("source.h264.mp4" if path.name == "source.mp4" else "source.mp4")
         log("Converting to H.264/AAC mp4")
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path),
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
