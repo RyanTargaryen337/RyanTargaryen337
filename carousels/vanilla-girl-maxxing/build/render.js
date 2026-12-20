@@ -240,7 +240,7 @@ slides.push(page([
   img(C + 'P1.png', 700, 20, 370, 470), label('Spray last', 885, 500),
   img(C + 'P2.png', 30, 620, 270, 200), label('Spray your\nknits', 165, 840),
   bottle('SDV', 850, 560, 190, 280), label2('Spiritueuse\nDouble Vanille', 'Guerlain', 945, 860, 300),
-  bottle('BTF', 400, 990, 280, 320), label2('By the Fireplace', 'Replica', 540, 1325, 520),
+  bottle('BTF', 400, 990, 280, 320), label2('By the Fireplace', 'Maison Margiela', 540, 1325, 520),
   title(['Perfume', 'maxxing'], 610),
 ].join('')));
 
